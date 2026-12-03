@@ -3,7 +3,20 @@
 > **Your `.env`, `.git/config` and `wp-config.php` might be one URL away from public.**
 > Repos get scanned thousands of times a day — but the files sitting on your **live server** are where real breaches start.
 > ExposedScan probes 23 high-risk paths, **confirms real exposure by content**, and hands you a severity-ranked fix list.
-> **One command. One-time $19. No subscription.**
+> **This is the free open-source edition: up to 3 targets per run. No signup, no subscription.**
+
+---
+
+## Free edition vs. paid
+
+| | **Free (this repo)** | **Paid — $19 one-time** |
+|---|---|---|
+| Targets per run | 3 | Unlimited |
+| Sensitive paths | 23 core paths | 15 curated + **200+ variants** |
+| Soft-404 detection | — | ✅ catches servers that answer `200` to everything |
+| CSV export for CI gates | — | ✅ |
+
+**Get the paid edition:** https://baranavi.gumroad.com/l/pjxxx — one-time $19, free updates for life.
 
 ---
 

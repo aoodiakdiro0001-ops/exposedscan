@@ -36,6 +36,14 @@ except Exception:  # noqa: BLE001
 
 USER_AGENT = "ExposedScan/1.0 (authorized security audit)"
 
+# --- Free (open-source) edition -------------------------------------------
+# This repository is the free edition: it scans up to FREE_TARGET_LIMIT targets
+# per run. The paid edition removes the limit and adds CSV export, 200+ path
+# variants and soft-404 detection.
+FREE_TARGET_LIMIT = 3
+UPGRADE_URL = "https://baranavi.gumroad.com/l/pjxxx"
+# --------------------------------------------------------------------------
+
 # path -> (severity, confirmation heuristic or None)
 # heuristic: fn(body_lower) -> True when the content really is sensitive
 def _has_eq(b: str) -> bool:
@@ -218,6 +226,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--delay", type=float, default=0.4,
                     help="politeness delay between probes")
     args = ap.parse_args(argv)
+
+    if len(args.targets) > FREE_TARGET_LIMIT:
+        print(f"[!] Free edition: scanning the first {FREE_TARGET_LIMIT} of "
+              f"{len(args.targets)} target(s) — limit is {FREE_TARGET_LIMIT}.")
+        print(f"    Unlimited targets + CSV export + 200+ path variants: "
+              f"{UPGRADE_URL}")
+        args.targets = args.targets[:FREE_TARGET_LIMIT]
 
     all_findings: Dict[str, List[FindResult]] = {}
     for base in args.targets:
